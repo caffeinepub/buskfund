@@ -1,0 +1,107 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "BuskFund — Guest-facing media playback and guest donations",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Replace the artist page Media placeholder with a guest-visible media list including in-page audio/video playback and clear loading/empty/error states.",
+      "acceptanceCriteria": [
+        "Visiting /artist/$principal as a guest shows a Media section with a list of that artist’s media items instead of the current “coming soon” placeholder.",
+        "Each media item shows at minimum: title, description, media type, category, and upload time (if available).",
+        "Audio media items can be played via an in-page HTML audio player when an uploaded audio file exists.",
+        "Video media items can be viewed via an in-page HTML video player when an uploaded video file exists, or via an external link/embedded player when an external URL exists.",
+        "If the artist has no media items, the page shows an English empty-state message (not an error).",
+        "Media loading and error states are handled with clear English user-facing text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useMedia.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for guest media retrieval by artist principal text (using the existing backend actor methods), returning data shaped for rendering (including derived direct URLs for uploaded blob media when present). Use the blob-storage component’s ExternalBlob.getDirectURL() for playback URLs where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/media/MediaItemCard.tsx",
+          "operation": "create",
+          "description": "Add a presentational card for a single media item that renders required metadata (title, description, media type, category, upload time) and conditionally renders an in-page HTML audio/video player when a blob-backed media URL is available, otherwise renders an English external link (and optional embedded player where appropriate). Compose existing shadcn-ui components for layout and styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/media/ArtistMediaSection.tsx",
+          "operation": "create",
+          "description": "Create an artist Media section component that uses the new media hooks to show English loading, empty, and error states, and renders a list of MediaItemCard entries. Compose existing shadcn-ui components (Card/Alert/etc.). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ArtistPage.tsx",
+          "operation": "modify",
+          "description": "Wire the new ArtistMediaSection into the public Artist page, replacing the current “coming soon” placeholder. Ensure guest browsing works (no login required) and that media loading/empty/error states are shown in English. For playback, use blob-storage ExternalBlob direct URLs when media blobs exist. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add a guest Media browsing page (/media) that lists public media with a basic media-type filter and links to artist pages, including loading/empty/error states.",
+      "acceptanceCriteria": [
+        "A new route exists for a Media browsing page (e.g., /media) accessible to guests.",
+        "The Media page lists media items with at minimum: title, media type, category, and a link to the artist’s public page.",
+        "The Media page includes a basic filter control for media type (e.g., All / Audio / Video / Live Session).",
+        "The Media page has English loading, empty, and error states.",
+        "Navigation to an artist page from a media item works and uses existing routing conventions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MediaPage.tsx",
+          "operation": "create",
+          "description": "Implement a guest-accessible Media browsing page that fetches a media list (newest-first if available), displays required fields, and links each item to /artist/$principal. Add an English filter control for media type (All/Audio/Video/Live Session) and show English loading/empty/error states. Compose existing shadcn-ui components for UI (e.g., Card, Button, Select/Tabs if present). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useMedia.ts",
+          "operation": "modify",
+          "description": "Extend media hooks to support fetching an all-media list for the Media page and applying client-side filtering by media type. Ensure hooks work for anonymous/guest usage through the existing anonymous actor. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the new /media route in the TanStack Router route tree and import the new MediaPage so it is navigable and not orphaned."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Add a navigation link to the new /media page in the header nav (guest-visible) while keeping existing routing conventions and English labels."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Allow guests to start Stripe donations from the public artist page without login and ensure the payment success flow remains guest-compatible.",
+      "acceptanceCriteria": [
+        "A guest user can initiate a donation from the artist page without being forced to log in.",
+        "Backend donation session creation does not require the caller to have the #user permission (no “Unauthorized: Only authenticated users can create checkout sessions” for guests).",
+        "Payment success page works for guests (session status fetch, if used, does not require authentication).",
+        "If Stripe is not configured, the UI clearly indicates donations are unavailable (existing behavior may remain, but must be guest-compatible).",
+        "If the artist has not connected a Stripe account, the UI clearly indicates donations are unavailable for that artist (existing behavior may remain, but must be guest-compatible)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useStripe.ts",
+          "operation": "modify",
+          "description": "Add a guest checkout hook that calls the backend’s guest checkout capability (createGuestCheckoutSession) and performs the same JSON parsing + non-empty url validation as the authenticated flow. This uses the stripe component integration pattern. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/donations/DonateCard.tsx",
+          "operation": "modify",
+          "description": "Update donation initiation to be guest-compatible: detect whether the visitor is authenticated and use the guest checkout hook for anonymous users (so guests are not prompted to log in). Keep/confirm English messaging for Stripe-not-configured and artist-not-connected states; update any ‘must be logged in’ error handling to be guest-appropriate. This uses the stripe component’s recommended checkout flow (redirect via window.location.href only after validating session.url). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PaymentSuccessPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the success page remains guest-friendly by handling loading/error states from session status fetch with clear English text (including when actor is anonymous), and avoiding any assumptions that a user is logged in."
+        },
+        {
+          "path": "frontend/src/pages/PaymentFailurePage.tsx",
+          "operation": "modify",
+          "description": "Ensure the failure/cancel page copy and navigation remains guest-friendly and continues to work without authentication (English-only user-facing text)."
+        }
+      ]
+    }
+  ]
+}

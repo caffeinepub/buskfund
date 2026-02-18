@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Busking platform for musicians to create accounts, upload categorized media (recordings/live sessions/videos), and receive donations via Stripe with a 10% platform fee.",
+  "architectural_notes": [
+    "Use Stripe payments/Connect to route donations to artists and collect a 10% platform fee."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-musician-account-onboarding-using-internet-identity-login-including-an-artist-profile-display-name-bio-avatar-image-genres-tags-and-optional-location-text-and-a-public-artist-page",
+      "title": "Implement musician account onboarding using Internet Identity login, including an artist profile (display name, bio, avatar image, genres/tags, and optional location text) and a public artist page.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-media-management-for-artists-allow-artists-to-add-recordings-live-sessions-and-videos-organized-into-categories-with-fields-for-title-description-media-type-category-and-either-an-uploaded-file-audio-video-or-an-external-url-for-hosted-videos",
+      "title": "Add media management for artists: allow artists to add recordings, live sessions, and videos, organized into categories, with fields for title, description, media type, category, and either an uploaded file (audio/video) or an external URL (for hosted videos).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-category-browsing-and-discovery-provide-a-way-to-define-categories-and-allow-visitors-to-browse-media-by-category-and-filter-by-media-type-and-or-artist",
+      "title": "Implement category browsing and discovery: provide a way to define categories and allow visitors to browse media by category and filter by media type and/or artist.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-stripe-based-donations-so-visitors-can-donate-to-an-artist-with-the-platform-charging-a-10-fee-implement-stripe-connect-onboarding-for-artists-to-link-their-stripe-account-and-receive-donations-to-that-connected-account",
+      "title": "Add Stripe-based donations so visitors can donate to an artist, with the platform charging a 10% fee; implement Stripe Connect onboarding for artists to link their Stripe account and receive donations to that connected account.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-coherent-distinct-visual-theme-for-the-app-and-apply-it-consistently-across-all-screens-auth-entry-artist-dashboard-artist-public-pages-category-browsing-donation-flow-avoid-blue-purple-as-primary-colors",
+      "title": "Create a coherent, distinct visual theme for the app and apply it consistently across all screens (auth entry, artist dashboard, artist public pages, category browsing, donation flow). Avoid blue/purple as primary colors.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-static-generated-images-as-app-assets-and-render-them-in-the-ui-a-logo-and-a-hero-banner-illustration-for-the-landing-page",
+      "title": "Add static generated images as app assets and render them in the UI: a logo and a hero/banner illustration for the landing page.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-secure-explicit-way-for-the-requesting-logged-in-user-to-become-an-admin-so-they-can-access-admin-only-features-including-stripe-configuration-support-a-one-time-bootstrap-flow-where-the-first-admin-can-be-claimed-only-if-no-admin-exists-yet-and-reject-further-claims-once-an-admin-already-exists",
+      "title": "Add a secure, explicit way for the requesting logged-in user to become an admin so they can access admin-only features (including Stripe configuration). Support a one-time bootstrap flow where the first admin can be claimed only if no admin exists yet, and reject further claims once an admin already exists.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-stripe-platform-configuration-for-taking-payments-is-accessible-to-admins-and-works-end-to-end-admins-can-set-stripe-configuration-the-app-shows-configured-status-and-donation-flows-treat-stripe-as-unavailable-until-configuration-is-present",
+      "title": "Ensure Stripe platform configuration for taking payments is accessible to admins and works end-to-end: admins can set Stripe configuration, the app shows configured status, and donation flows treat Stripe as unavailable until configuration is present.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-guest-facing-media-section-on-the-public-artist-page-that-lists-the-artist-s-published-media-items-recordings-live-sessions-and-videos-and-allows-guests-to-play-view-them-directly-on-the-page",
+      "title": "Implement a guest-facing media section on the public artist page that lists the artist’s published media items (recordings, live sessions, and videos) and allows guests to play/view them directly on the page.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-guest-friendly-media-browsing-page-separate-from-the-artist-page-where-visitors-can-view-media-items-and-navigate-to-the-corresponding-artist-pages-with-basic-filtering-by-media-type",
+      "title": "Create a guest-friendly media browsing page (separate from the artist page) where visitors can view media items and navigate to the corresponding artist pages, with basic filtering by media type.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-allow-guests-non-authenticated-visitors-to-donate-support-an-artist-via-stripe-checkout-from-the-public-artist-page-and-ensure-the-post-checkout-success-flow-works-for-guests",
+      "title": "Allow guests (non-authenticated visitors) to donate/support an artist via Stripe checkout from the public artist page, and ensure the post-checkout success flow works for guests.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Musician accounts/profile setup for artists on the busking platform",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Upload and manage media (recordings, live sessions, videos) organized into categories",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Accept donations for artists via Stripe (connect artist Stripe accounts) with a 10% platform fee",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create an admin role/account so the user can be granted admin permissions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Guest-facing media and artist pages where visitors can view an artist’s media and donate/support them",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add backend public query APIs to support guest browsing of media by artist (and optionally all media), returning enough data for the frontend to render the artist media list and players.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "BuskFund",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

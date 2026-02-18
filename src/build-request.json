@@ -1,0 +1,113 @@
+{
+  "kind": "build_request",
+  "title": "Guest-facing artist + media pages with public media playback and guest donations",
+  "projectName": "BuskFund",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "text": "Implement a guest-facing media section on the public artist page that lists the artist’s published media items (recordings, live sessions, and videos) and allows guests to play/view them directly on the page.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Make a media and artist page where guests can view and support/ donate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visiting /artist/$principal as a guest shows a Media section with a list of that artist’s media items instead of the current “coming soon” placeholder.",
+        "Each media item shows at minimum: title, description, media type, category, and upload time (if available).",
+        "Audio media items can be played via an in-page HTML audio player when an uploaded audio file exists.",
+        "Video media items can be viewed via an in-page HTML video player when an uploaded video file exists, or via an external link/embedded player when an external URL exists.",
+        "If the artist has no media items, the page shows an English empty-state message (not an error).",
+        "Media loading and error states are handled with clear English user-facing text."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add backend public query APIs to support guest browsing of media by artist (and optionally all media), returning enough data for the frontend to render the artist media list and players.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Make a media and artist page where guests can view and support/ donate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a public (no-auth) query to list media items for a given artist principal.",
+        "Returned media data includes the fields needed for guest rendering: title, description, mediaType, category, externalUrl, and a way to derive a direct URL for any uploaded blob media (if present).",
+        "The query does not trap for anonymous callers.",
+        "Performance is reasonable for typical small lists (e.g., returns an array; avoids per-item expensive operations where possible)."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create a guest-friendly media browsing page (separate from the artist page) where visitors can view media items and navigate to the corresponding artist pages, with basic filtering by media type.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Make a media and artist page where guests can view and support/ donate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new route exists for a Media browsing page (e.g., /media) accessible to guests.",
+        "The Media page lists media items with at minimum: title, media type, category, and a link to the artist’s public page.",
+        "The Media page includes a basic filter control for media type (e.g., All / Audio / Video / Live Session).",
+        "The Media page has English loading, empty, and error states.",
+        "Navigation to an artist page from a media item works and uses existing routing conventions."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Allow guests (non-authenticated visitors) to donate/support an artist via Stripe checkout from the public artist page, and ensure the post-checkout success flow works for guests.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Make a media and artist page where guests can view and support/ donate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A guest user can initiate a donation from the artist page without being forced to log in.",
+        "Backend donation session creation does not require the caller to have the #user permission (no “Unauthorized: Only authenticated users can create checkout sessions” for guests).",
+        "Payment success page works for guests (session status fetch, if used, does not require authentication).",
+        "If Stripe is not configured, the UI clearly indicates donations are unavailable (existing behavior may remain, but must be guest-compatible).",
+        "If the artist has not connected a Stripe account, the UI clearly indicates donations are unavailable for that artist (existing behavior may remain, but must be guest-compatible)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo; do not introduce additional backend services.",
+    "Do not edit frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (compose existing components instead).",
+    "All user-facing text must be in English."
+  ],
+  "nonGoals": [
+    "Implementing third-party authentication beyond Internet Identity.",
+    "Adding real-time features (WebSockets, chat, live updates).",
+    "Introducing external databases or non-Motoko backend services.",
+    "Building a full recommendation system or advanced search for media/artists."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

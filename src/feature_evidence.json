@@ -1,0 +1,80 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-guest-facing-media-section-on-the-public-artist-page-that-lists-the-artist-s-published-media-items-recordings-live-sessions-and-videos-and-allows-guests-to-play-view-them-directly-on-the-page",
+      "featureTitle": "Implement a guest-facing media section on the public artist page that lists the artist’s published media items (recordings, live sessions, and videos) and allows guests to play/view them directly on the page.",
+      "files": [
+        "frontend/src/components/media/ArtistMediaSection.tsx",
+        "frontend/src/components/media/MediaItemCard.tsx",
+        "frontend/src/hooks/useMedia.ts",
+        "frontend/src/pages/ArtistPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-guest-friendly-media-browsing-page-separate-from-the-artist-page-where-visitors-can-view-media-items-and-navigate-to-the-corresponding-artist-pages-with-basic-filtering-by-media-type",
+      "featureTitle": "Create a guest-friendly media browsing page (separate from the artist page) where visitors can view media items and navigate to the corresponding artist pages, with basic filtering by media type.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/hooks/useMedia.ts",
+        "frontend/src/pages/MediaPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-allow-guests-non-authenticated-visitors-to-donate-support-an-artist-via-stripe-checkout-from-the-public-artist-page-and-ensure-the-post-checkout-success-flow-works-for-guests",
+      "featureTitle": "Allow guests (non-authenticated visitors) to donate/support an artist via Stripe checkout from the public artist page, and ensure the post-checkout success flow works for guests.",
+      "files": [
+        "frontend/src/components/donations/DonateCard.tsx",
+        "frontend/src/hooks/useStripe.ts",
+        "frontend/src/pages/PaymentFailurePage.tsx",
+        "frontend/src/pages/PaymentSuccessPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

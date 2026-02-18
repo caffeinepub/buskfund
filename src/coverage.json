@@ -1,0 +1,102 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-18T13:06:29.001Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Add backend public query APIs to support guest browsing of media by artist (and optionally all media), returning enough data for the frontend to render the artist media list and players.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Create a guest-friendly media browsing page (separate from the artist page) where visitors can view media items and navigate to the corresponding artist pages, with basic filtering by media type.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/MediaPage.tsx",
+          "frontend/src/hooks/useMedia.ts",
+          "frontend/src/App.tsx",
+          "frontend/src/components/layout/AppLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/MediaPage.tsx",
+          "frontend/src/hooks/useMedia.ts",
+          "frontend/src/App.tsx",
+          "frontend/src/components/layout/AppLayout.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Allow guests (non-authenticated visitors) to donate/support an artist via Stripe checkout from the public artist page, and ensure the post-checkout success flow works for guests.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useStripe.ts",
+          "frontend/src/components/donations/DonateCard.tsx",
+          "frontend/src/pages/PaymentSuccessPage.tsx",
+          "frontend/src/pages/PaymentFailurePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useStripe.ts",
+          "frontend/src/components/donations/DonateCard.tsx",
+          "frontend/src/pages/PaymentSuccessPage.tsx",
+          "frontend/src/pages/PaymentFailurePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement a guest-facing media section on the public artist page that lists the artist’s published media items (recordings, live sessions, and videos) and allows guests to play/view them directly on the page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useMedia.ts",
+          "frontend/src/components/media/MediaItemCard.tsx",
+          "frontend/src/components/media/ArtistMediaSection.tsx",
+          "frontend/src/pages/ArtistPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useMedia.ts",
+          "frontend/src/components/media/MediaItemCard.tsx",
+          "frontend/src/components/media/ArtistMediaSection.tsx",
+          "frontend/src/pages/ArtistPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/admin/BootstrapAdminClaimCard.tsx",
+    "frontend/src/components/donations/DonateCard.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/media/ArtistMediaSection.tsx",
+    "frontend/src/components/media/MediaItemCard.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useAuthz.ts",
+    "frontend/src/hooks/useMedia.ts",
+    "frontend/src/hooks/useStripe.ts",
+    "frontend/src/pages/ArtistPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/MediaPage.tsx",
+    "frontend/src/pages/PaymentFailurePage.tsx",
+    "frontend/src/pages/PaymentSuccessPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
